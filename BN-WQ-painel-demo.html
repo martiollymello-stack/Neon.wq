@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>BN-WQ | Painel de demonstração</title>
+<style>
+:root{--bg:#080b12;--panel:#111827;--line:#263449;--cyan:#19d8ff;--purple:#8b5cf6;--text:#edf6ff;--muted:#91a2b8;--green:#37e6a1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 10%,#172447 0,transparent 35%),var(--bg);color:var(--text);font-family:Arial,sans-serif;padding:22px}
+.wrap{max-width:480px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 22px}.brand{font-weight:900;letter-spacing:2px;font-size:25px}.brand span{color:var(--cyan)}.tag{font-size:10px;color:var(--green);border:1px solid #1b7057;padding:6px 9px;border-radius:20px}
+.hero{background:linear-gradient(135deg,#17243c,#101521);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 15px 40px #0005}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:bold}.hero h1{font-size:24px;margin:9px 0}.hero p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+.section{font-size:12px;color:var(--muted);letter-spacing:1.5px;margin:22px 3px 10px;font-weight:bold}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}.name{font-weight:bold;font-size:14px}.desc{color:var(--muted);font-size:11px;margin-top:5px}.switch{width:48px;height:27px;border:0;border-radius:20px;background:#344155;padding:3px;flex:none;cursor:pointer;transition:.2s}.switch:after{content:"";display:block;width:21px;height:21px;background:white;border-radius:50%;transition:.2s}.switch.on{background:linear-gradient(90deg,var(--purple),var(--cyan))}.switch.on:after{transform:translateX(21px)}
+.action{width:100%;border:1px solid #31516a;background:#10283a;color:var(--cyan);padding:14px;border-radius:13px;font-weight:bold;margin-top:7px;cursor:pointer}.status{margin-top:15px;color:var(--muted);font-size:11px;text-align:center}.status b{color:var(--green)}footer{text-align:center;color:#65758b;font-size:10px;margin:25px 0 8px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">BN-<span>WQ</span></div><div class="tag">● DEMO HTML</div></div>
+  <div class="hero">
+    <div class="eyebrow">MTA MOBILE • CONCEITO</div>
+    <h1>Painel Overdrive</h1>
+    <p>Interface de demonstração do nosso projeto. Os controles abaixo alteram apenas o estado visual desta página; não modificam o MTA nem oferecem vantagens dentro do jogo.</p>
+  </div>
+  <div class="section">AJUSTES VISUAIS</div>
+  <div class="card"><div><div class="name">Indicador de FPS</div><div class="desc">Exibe um indicador demonstrativo no painel.</div></div><button class="switch" aria-label="Ativar indicador de FPS" aria-pressed="false"></button></div>
+  <div class="card"><div><div class="name">Modo tela ampla</div><div class="desc">Prévia visual de proporção de tela.</div></div><button class="switch" aria-label="Ativar modo tela ampla" aria-pressed="false"></button></div>
+  <div class="card"><div><div class="name">Tema neon</div><div class="desc">Realça o estilo visual do painel.</div></div><button class="switch on" aria-label="Ativar tema neon" aria-pressed="true"></button></div>
+  <div class="section">FERRAMENTAS DE TESTE</div>
+  <div class="card"><div><div class="name">Estado do painel</div><div class="desc">Teste local dos controles da interface.</div></div><span style="color:var(--green);font-size:12px;font-weight:bold">ONLINE</span></div>
+  <button class="action" id="reset">RESTAURAR PADRÕES</button>
+  <div class="status" id="status">Status: <b>interface pronta</b></div>
+  <footer>BN-WQ • VERSÃO HTML 1.0<br>Protótipo visual independente — não interage com outros aplicativos.</footer>
+</div>
+<script>
+const switches=[...document.querySelectorAll('.switch')];
+switches.forEach((el,i)=>el.addEventListener('click',()=>{
+  el.classList.toggle('on');
+  const active=el.classList.contains('on');
+  el.setAttribute('aria-pressed',String(active));
+  document.getElementById('status').innerHTML='Status: <b>'+['Indicador de FPS','Modo tela ampla','Tema neon'][i]+' '+(active?'ativado':'desativado')+' (demo)</b>';
+}));
+document.getElementById('reset').addEventListener('click',()=>{
+  switches.forEach((el,i)=>{el.classList.toggle('on',i===2);el.setAttribute('aria-pressed',String(i===2));});
+  document.getElementById('status').innerHTML='Status: <b>padrões restaurados</b>';
+});
+</script>
+</body>
+</html>
